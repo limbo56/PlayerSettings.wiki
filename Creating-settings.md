@@ -34,6 +34,9 @@ executeOnJoin: false
 ```
 
 ## Using the API to create a setting
+Before doing anything, make sure you have added the PlayerSettings API to your dependency list.  
+If you haven't done that, here is how to add it: [Installing](https://github.com/limbo56/PlayerSettings#installing)
+
 Creating a setting using the API is a fairly easy task. The plugin provides a builder class that can be used to create a setting and some API methods to register the setting and to register a callback action for that setting.  
 Here is an example setting:
 ```java
@@ -66,5 +69,6 @@ getSettingsApi().registerSetting(exampleSetting);
 getSettingsApi().registerCallback(exampleSetting, exampleCallback);
 ```
 # References
-* Setting class
-* SettingCallback class
+* [PlayerSettingsApi class](https://github.com/limbo56/PlayerSettings/blob/master/playersettings-api/src/main/java/me/limbo56/playersettings/api/PlayerSettingsApi.java)
+* [Setting class](https://github.com/limbo56/PlayerSettings/blob/master/playersettings-api/src/main/java/me/limbo56/playersettings/api/Setting.java)
+* [SettingCallback class ](https://github.com/limbo56/PlayerSettings/blob/master/playersettings-api/src/main/java/me/limbo56/playersettings/api/SettingCallback.java)
