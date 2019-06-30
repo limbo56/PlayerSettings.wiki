@@ -1,5 +1,5 @@
 # Welcome to the PlayerSettings Wiki
-The wiki covers topics on how to use the plugin on your server and how to customize it to your needs.
+Welcome to the wiki. This wiki contains information on how the plugin works, how to use its API, and how to configure it to fit your needs.
 
 # Table of contents
 * [Player permissions](https://github.com/limbo56/PlayerSettings/wiki/Player-permissions)
