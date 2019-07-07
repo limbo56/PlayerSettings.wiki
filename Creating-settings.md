@@ -29,7 +29,7 @@ and vice-versa with the `onDisable` section
 ### Additional options
 The settings can be further modified by adding some fields to the configuration section. Here are the respective fields and a description of what they do.
 ```yml
-# This option will tell whether or not to execute the commands provided by the setting
+# This option will tell whether or not to execute the commands provided by the setting when the player joins
 executeOnJoin: false
 ```
 
