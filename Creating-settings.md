@@ -1,5 +1,5 @@
 # Creating settings
-Whenever you create a setting, it is added to a registry which is then used by the whole plugin. Every setting in this registry is copied for each player and each player has their own individual value for each setting. If you have the database enabled, whenever a player is saved, a new setting entry will be added to the database for if they already don't have an entry for that setting.
+Whenever you create a setting, it is added to a registry which is then used by the whole plugin. Every setting in this registry is copied for each player and each player has their value for each setting. If you have the database enabled, whenever a player is saved, a new setting entry will be added to the database if they already don't have an entry for that setting.
 
 ## Using the configuration to create a setting
 To create a setting, all you have to do is to add a section in the `items.yml` configuration file.  
