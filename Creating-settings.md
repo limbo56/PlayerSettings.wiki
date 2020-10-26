@@ -10,7 +10,7 @@ example_setting:
     name: '&aExample'
     material: HAY_BLOCK:0
     # The default value of the setting when a player joins
-    # If the database is enabled, the value which the player set before will be set
+    # If the database is enabled, the value which the player had before will be used
     default: true
     amount: 1
     onEnable:
