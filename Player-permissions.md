@@ -1,6 +1,6 @@
 # Setting permissions
 Every command and setting requires permission to be executed. Whenever you create a new setting either by
-using the API or by the configuration, a new permission is required to run that setting. 
+using the API or by the configuration, a new permission is required to toggle that setting. 
 
 The default format for the permission is as follow: `settings.<setting_name>`  
 Here, `<setting_name>` is the name of the setting that you set in the configuration section of the setting or the `rawName` parameter provided to the setting created using the API.
