@@ -1,4 +1,4 @@
-## Welcome to the PlayerSettings Wiki
+**Welcome to the PlayerSettings Wiki**
 
 Here you can find information on how the plugin works and how to configure it to fit your needs. 
 
