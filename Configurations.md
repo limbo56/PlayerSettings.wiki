@@ -1,0 +1,291 @@
+# config.yml
+```yml
+#======================================================================#
+#                                                                      #
+#  ██████╗ ██╗      █████╗ ██╗   ██╗███████╗██████╗                    #
+#  ██╔══██╗██║     ██╔══██╗╚██╗ ██╔╝██╔════╝██╔══██╗                   #
+#  ██████╔╝██║     ███████║ ╚████╔╝ █████╗  ██████╔╝                   #
+#  ██╔═══╝ ██║     ██╔══██║  ╚██╔╝  ██╔══╝  ██╔══██╗                   #
+#  ██║     ███████╗██║  ██║   ██║   ███████╗██║  ██║                   #
+#  ╚═╝     ╚══════╝╚═╝  ╚═╝   ╚═╝   ╚══════╝╚═╝  ╚═╝                   #
+#                                                                      #
+#    ███████╗███████╗████████╗████████╗██╗███╗   ██╗ ██████╗ ███████╗  #
+#    ██╔════╝██╔════╝╚══██╔══╝╚══██╔══╝██║████╗  ██║██╔════╝ ██╔════╝  #
+#    ███████╗█████╗     ██║      ██║   ██║██╔██╗ ██║██║  ███╗███████╗  #
+#    ╚════██║██╔══╝     ██║      ██║   ██║██║╚██╗██║██║   ██║╚════██║  #
+#    ███████║███████╗   ██║      ██║   ██║██║ ╚████║╚██████╔╝███████║  #
+#    ╚══════╝╚══════╝   ╚═╝      ╚═╝   ╚═╝╚═╝  ╚═══╝ ╚═════╝ ╚══════╝  #
+#                                                                      #
+#======================================================================#
+#
+# WARNING:
+# The configuration files may change with new versions of the plugin. You will need to copy the
+# changes over to your local files, or generate new configuration files.
+#
+# You can find the latest version of all the configuration files here:
+# https://github.com/PlayerSettings/wiki/Configurations
+#
+
+# This section has the general configuration properties for the plugin
+general:
+  debug: false
+  # List of worlds where the plugin will be enabled
+  #
+  # * You can place the '*' symbol in the list to enable the plugin in all the worlds
+  worlds:
+    - "world"
+  # List of metadata tags to treat as NPCs. This is used to ignore targets of the stacker setting
+  #
+  # * By default, the "Citizens" plugin adds the "NPC" metadata tag to all of its entities
+  npc-metadata:
+    - "NPC"
+
+# This section has the configuration properties for the settings menu
+menu:
+  name: "&6&lSettings"
+  size: 54
+  # This section defines sounds that are played when a player interacts with a setting
+  #
+  # Format: [Sound], [Volume], [Pitch]
+  # Examples:
+  # - ENTITY_PLAYER_BURP, 2.5f, 0.5
+  # - ENTITY_PLAYER_BURP, 0.5, 1f
+  # - MUSIC_END, 10f
+  sounds:
+    setting-toggle-on: "BLOCK_NOTE_BLOCK_HARP, 1, 1"
+    setting-toggle-off: "BLOCK_NOTE_BLOCK_HARP, 1, -99"
+
+# This section has the configuration properties of the data storage manager
+storage:
+  enabled: false
+  # The host address and port of the database
+  #
+  # Format: [Host]:[Port]
+  host: "localhost:3306"
+  # The name of the database to store PlayerSettings data in
+  #
+  # * The database must already exist before running the plugin!
+  database: "player_settings"
+  # The credentials used to authenticate with the database and establish connections
+  username: "root"
+  password: "root"
+  # This section defines properties that control how connections are managed by the plugin
+  pool:
+    # This value controls the maximum number of connections to the database
+    # https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing
+    maximum-pool-size: 10
+    # This property controls the minimum number of idle connections to maintain in the pool
+    #
+    # * For maximum performance and responsiveness to spike demands, we recommend not setting this
+    #   value and instead allowing the pool to act as a fixed size connection pool
+    #   (set this value to the same as 'maximum-pool-size')
+    minimum-idle: 10
+    # This property controls the maximum lifetime in milliseconds of a connection in the pool
+    #
+    # * We strongly recommend setting this value to at least 30 seconds shorter than any database
+    #   or infrastructure imposed connection time limit
+    max-lifetime: 1800000 # 30 minutes
+    # This property controls how frequently the pool will attempt to keep a connection alive, in
+    # order to prevent it from being timed out by the database or network infrastructure
+    #
+    # * This value must be less than the 'max-lifetime' value
+    # * Setting the value to zero will disable the keepalive functionality
+    keepalive-time: 0
+    # This property controls the maximum number of milliseconds that the plugin will wait for a
+    # connection from the pool before timing out
+    connection-timeout: 5000 # 5 seconds
+  # This section contains extra properties for the connection
+  properties:
+    use-unicode: true
+    character-encoding: utf8
+    use-ssl: false
+    verify-server-certificate: false
+```
+
+# messages.yml
+```yml
+# If you want to disable a message, you can leave empty quotes as the message
+#
+# Examples:
+# - prefix: ""
+# - setting-changed: ""
+
+# This property is the prefix that will be appended to every message sent by the plugin
+prefix: "&f&l(&6Settings&f&l) &f"
+
+settings:
+  no-access: "&cYou don't have permissions to toggle this setting"
+  low-access-level: "&cNot enough permissions. You can only set setting &6%setting% &cto &e%max%!"
+
+commands:
+  no-access: "&cYou don't have permissions to use this command"
+  setting-not-found: "&cThe setting specified wasn't found"
+  setting-invalid-level: "&cIncorrect value! &cThe only accepted values are: &aon&c, &coff&c, &e0-%max%"
+  setting-changed: "Setting &6%setting% &fhas been set to &e%value%"
+  setting-show: "&6%setting% &f- &e%value%"
+  setting-unchanged: "&cThe setting &6%setting% &cis already set to &e%value%"
+
+stacker:
+  self-disabled: "&cYou have the &6stacker &csetting disabled!"
+  target-disabled: "&cThat player has the &6stacker &csetting disabled!"
+  target-invalid-entity: "&cYou can't stack that entity!"
+
+chat:
+  self-disabled: "&cYou have the &6chat &csetting disabled!"
+```
+
+# items.yml
+```yml
+# Format:
+#
+# | A unique name to identify this item or the name of the setting that it's displaying
+# example-setting:
+#   | The slot of the menu in which the item will be placed
+#   slot: 4
+#
+#   | The page of the menu where the item will appear
+#   page: 1
+#
+#   | The display name of the item
+#   name: "&aExample"
+#
+#   | The material of the item (https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html)
+#   | Format: [Material](:[Data])
+#   | Examples:
+#     - DIAMOND_SWORD
+#     - INK_SACK:10
+#   material: "LIME_WOOL"
+#
+#   | The amount of the item to show in the stack
+#   amount: 1
+#
+#   | A list of text that will be set as the lore of the item
+#   lore:
+#     - "&aExample lore"
+#
+# Examples:
+#
+# premium-setting:
+#   page: 1
+#   slot: 34
+#   name: '&dPremium'
+#   material: JUKEBOX
+#   amount: 1
+#   lore:
+#     - '&7Toggle your account as authenticated and skip the login step!'
+#     - ''
+#     - '&f&lClick &7to toggle'
+#
+# radio-setting:
+#   page: 1
+#   slot: 34
+#   name: '&dRadio'
+#   material: JUKEBOX
+#   amount: 1
+#   lore:
+#     - '&7Resume and pause the active radio song!'
+#     - ''
+#     - '&f&lClick &7to toggle'
+
+# This section defines the display properties of the toggle on item
+enabled:
+  name: "&aOn"
+  material: "INK_SACK:10"
+  amount: 1
+  lore:
+    - ""
+    - "&f&lClick &7to &cdisable"
+
+# This section defines the display properties of the toggle off item
+disabled:
+  name: "&cOff"
+  material: "INK_SACK:8"
+  amount: 1
+  lore:
+    - ""
+    - "&f&lClick &7to &aenable"
+
+next-page:
+  slot: 53
+  name: "&aNext page &7(%current%/%max%)"
+  material: "ARROW:1"
+  amount: 1
+  lore:
+    - ""
+    - "&f&lClick &7to go to the next page"
+
+previous-page:
+  slot: 45
+  name: "&cPrevious page &7(%current%/%max%)"
+  material: "ARROW:0"
+  amount: 1
+  lore:
+    - ""
+    - "&f&lClick &7to go to the previous page"
+```
+
+# settings.yml
+```yml
+# Format:
+#
+# | A unique name to identify this setting
+# example-setting:
+#   | Property to toggle the setting
+#   enabled: true
+#
+#   | The default value that players will have for this setting
+#   default: 0
+#
+#   | The max value that this setting can be set to
+#   | * This property is optional, by default all settings will have a max value of 1
+#   max: 1
+#
+#   | Toggle of whether the setting effects/commands should be executed when the player joins
+#   executeOnJoin: false
+#
+#   | Toggleable settings:
+#   | A list of commands that will be executed when the setting is enabled and disabled
+#   |
+#   | * If the 'values' property is defined these callbacks will be ignored
+#   onEnable:
+#     - "me %player% %value%"
+#   onDisable:
+#     - "me %player% %value%"
+#
+#   | Multi level settings:
+#   | A map of values that each hold a list of commands that will be executed respective to the
+#   | value of the setting
+#   |
+#   | * You can run a command in the console by appending 'SUDO ' to the command
+#   | * The 'default' section allows your setting to fallback to a default list of commands when the
+#   |   value the setting was changed to is not defined in this list
+#   values:
+#     0:
+#       - "me %player% %value%"
+#     1:
+#       - "me %player% %value%"
+#     default:
+#       - "me %player% %value%"
+#
+# Examples:
+#
+# | AuthMeReloaded https://www.spigotmc.org/resources/authmereloaded.6269/
+# premium-setting:
+#   enabled: true
+#   default: 0
+#   executeOnJoin: false
+#   onEnable:
+#     - "SUDO premium %player%"
+#   onDisable:
+#     - "SUDO cracked %player%"
+#
+# | GMusic https://www.spigotmc.org/resources/gmusic-%E2%9C%A8-modern-jukebox-music-note-block-plugin-1-13-x-1-19-x.84004/
+# radio-setting:
+#   enabled: true
+#   default: 0
+#   executeOnJoin: false
+#   onEnable:
+#     - "music resume"
+#   onDisable:
+#     - "music pause"
+```
