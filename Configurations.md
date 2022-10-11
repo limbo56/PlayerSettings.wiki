@@ -23,7 +23,7 @@
 # changes over to your local files, or generate new configuration files.
 #
 # You can find the latest version of all the configuration files here:
-# https://github.com/PlayerSettings/wiki/Configurations
+# https://github.com/limbo56/PlayerSettings/wiki/Configurations
 #
 
 # This section has the general configuration properties for the plugin
