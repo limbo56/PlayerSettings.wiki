@@ -1,5 +1,7 @@
-# config.yml
-```yml
+<details>
+  <summary>config.yml</summary>
+
+  ```yml
 #======================================================================#
 #                                                                      #
 #  ██████╗ ██╗      █████╗ ██╗   ██╗███████╗██████╗                    #
@@ -100,10 +102,14 @@ storage:
     character-encoding: utf8
     use-ssl: false
     verify-server-certificate: false
-```
+  ```
+</details>
 
-# messages.yml
-```yml
+
+<details>
+  <summary>messages.yml</summary>
+
+  ```yml
 # If you want to disable a message, you can leave empty quotes as the message
 #
 # Examples:
@@ -132,10 +138,13 @@ stacker:
 
 chat:
   self-disabled: "&cYou have the &6chat &csetting disabled!"
-```
+  ```
+</details>
 
-# items.yml
-```yml
+<details>
+  <summary>items.yml</summary>
+
+  ```yml
 # Format:
 #
 # | A unique name to identify this item or the name of the setting that it's displaying
@@ -222,10 +231,14 @@ previous-page:
   lore:
     - ""
     - "&f&lClick &7to go to the previous page"
-```
+  ```
 
-# settings.yml
-```yml
+</details>
+
+<details>
+  <summary>settings.yml</summary>
+
+  ```yml
 # Format:
 #
 # | A unique name to identify this setting
@@ -288,4 +301,5 @@ previous-page:
 #     - "music resume"
 #   onDisable:
 #     - "music pause"
-```
+  ```
+</details>
