@@ -1,7 +1,7 @@
 **Java 8 or above is required to use this API**
 
 First, you will need to add the JitPack repository to your pom.xml file:
-```yml
+```xml
 <repositories>
     <repository>
         <id>jitpack.io</id>
@@ -11,7 +11,7 @@ First, you will need to add the JitPack repository to your pom.xml file:
 ```
 
 Next, you need to add the playersettings-api as a dependency.
-```yml
+```xml
 <dependencies>
     <dependency>
         <groupId>com.github.limbo56.PlayerSettings</groupId>
