@@ -121,12 +121,20 @@ prefix: "&f&l(&6Settings&f&l) &f"
 
 settings:
     no-access: "&cYou don't have permissions to toggle this setting"
+    # %setting% - The name of the setting the user tried to change
+    # %max% - The maximum value this user can change the level of this setting to
     low-access-level: "&cNot enough permissions. You can only set setting &6%setting% &cto &e%max%!"
+    no-settings-data: "&cNo settings data found for your account"
+    wait-loading: "&cPlease wait until your settings load before doing any changes"
 
 commands:
     no-access: "&cYou don't have permissions to use this command"
+    # %setting% - The name of the setting the user tried to change
     setting-not-found: "&cThe setting specified wasn't found"
+    # %max% - The maximum value this user can change the level of this setting to
     setting-invalid-level: "&cIncorrect value! &cThe only accepted values are: &aon&c, &coff&c, &e0-%max%"
+    # %setting% - The name of the setting that was changed
+    # %value% - The value the setting was changed to
     setting-changed: "Setting &6%setting% &fhas been set to &e%value%"
     setting-show: "&6%setting% &f- &e%value%"
     setting-unchanged: "&cThe setting &6%setting% &cis already set to &e%value%"
