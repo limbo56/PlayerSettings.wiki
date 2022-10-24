@@ -1,10 +1,11 @@
-**Welcome to the PlayerSettings Wiki**
+# Welcome to the PlayerSettings wiki!
+Here you will find information about the plugin, how it works, and guides on how to configure it to fit your needs. Refer to the tables of content below for more information.
 
-Here you can find information on how the plugin works and how to configure it to fit your needs. 
-
-Please refer to the table of contents below for your corresponding needs:
+## Users
 * [Configurations](https://github.com/limbo56/PlayerSettings/wiki/Configurations) - The latest version of all the configuration files
-* [Permissions](https://github.com/limbo56/PlayerSettings/wiki/Permissions) - The available permissions for the plugin
-* [Installing](https://github.com/limbo56/PlayerSettings/wiki/Installing) - How to add the API to your project
-* [Custom settings](https://github.com/limbo56/PlayerSettings/wiki/Custom-settings) - Showcase of how to create custom settings using the plugin's configuration or API
-* [SettingUpdateEvent](https://github.com/limbo56/PlayerSettings/wiki/Using-the-SettingUpdate-event) - Showcase of the custom event exposed by the plugin's API
+* [Permissions](https://github.com/limbo56/PlayerSettings/wiki/Permissions) - The available permissions of the plugin
+* [Custom settings](https://github.com/limbo56/PlayerSettings/wiki/Custom-settings) - Guide on how to create custom settings using the plugin's configuration or API
+
+## Developers
+* [Installing](https://github.com/limbo56/PlayerSettings/wiki/Installing) - Guide on how to add the API to your project's dependencies
+* [SettingUpdateEvent](https://github.com/limbo56/PlayerSettings/wiki/Using-the-SettingUpdate-event) - Showcase of the custom event exposed by the plugin
