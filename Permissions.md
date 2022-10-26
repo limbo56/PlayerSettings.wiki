@@ -10,7 +10,8 @@ All setting permissions use the format above, where the placeholder `<setting_na
 
 #### Examples
 - playersettings.speed-setting
-- playersettings.jump-setting
+- playersettings.jump-setting.5
+- playersettings.fly-setting.10
 
 ---
 ## Commands
