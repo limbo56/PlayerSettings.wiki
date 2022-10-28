@@ -8,4 +8,4 @@ Here you will find information about the plugin, how it works, and guides on how
 
 ## Developers
 * [Installing](https://github.com/limbo56/PlayerSettings/wiki/Installing) - Guide on how to add the API to your project's dependencies
-* [SettingUpdateEvent](https://github.com/limbo56/PlayerSettings/wiki/Using-the-SettingUpdate-event) - Showcase of the custom event exposed by the plugin
+* [SettingUpdateEvent](https://github.com/limbo56/PlayerSettings/wiki/SettingUpdateEvent) - Showcase of the custom event exposed by the plugin
