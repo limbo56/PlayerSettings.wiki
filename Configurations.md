@@ -21,8 +21,8 @@
 #======================================================================#
 #
 # WARNING:
-# The configuration files may change with new versions of the plugin. You will need to copy the
-# changes over to your local files, or generate new configuration files.
+# The configuration files may change with new versions of the plugin. You need to copy the
+# changes to your local files or generate new configuration files.
 #
 # You can find the latest version of all the configuration files here:
 # https://github.com/limbo56/PlayerSettings/wiki/Configurations
@@ -31,6 +31,12 @@
 # This section has the general configuration properties for the plugin
 general:
     debug: false
+    # This property toggles the plugin usage metrics
+    # * This can be safely disabled without affecting plugin functionality
+    # * Most of the collected data is information about the plugin's server like player count, online
+    #   mode, Minecraft version, Java version, and more. All data gets sent and stored completely
+    #   anonymously.
+    metrics: true
     # This property toggles the update message that is sent to server operators when they join
     update-alert: true
     # List of worlds where the plugin will be enabled
@@ -75,7 +81,7 @@ storage:
     # The credentials used to authenticate with the database and establish connections
     username: "root"
     password: "root"
-    # This section defines properties that control how connections are managed by the plugin
+    # This section defines properties that control how the plugin manages connections
     pool:
       # This value controls the maximum number of connections to the database
       # https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing
@@ -83,7 +89,7 @@ storage:
       # This property controls the minimum number of idle connections to maintain in the pool
       #
       # * For maximum performance and responsiveness to spike demands, we recommend not setting this
-      #   value and instead allowing the pool to act as a fixed size connection pool
+      #   value and instead allow the pool to act as a fixed-size connection pool
       #   (set this value to the same as 'maximum-pool-size')
       minimum-idle: 10
       # This property controls the maximum lifetime in milliseconds of a connection in the pool
@@ -124,7 +130,7 @@ storage:
 prefix: "&f&l(&6Settings&f&l) &f"
 
 settings:
-    no-access: "&cYou don't have permissions to toggle this setting"
+    no-access: "&cYou don't have permission to toggle this setting"
     # %setting% - The name of the setting the user tried to change
     # %max% - The maximum value this user can change the level of this setting to
     low-access-level: "&cNot enough permissions. You can only set setting &6%setting% &cto &e%max%!"
@@ -132,7 +138,7 @@ settings:
     wait-loading: "&cPlease wait until your settings load before doing any changes"
 
 commands:
-    no-access: "&cYou don't have permissions to use this command"
+    no-access: "&cYou don't have permission to use this command"
     # %setting% - The name of the setting the user tried to change
     setting-not-found: "&cThe setting specified wasn't found"
     # %max% - The maximum value this user can change the level of this setting to
@@ -184,7 +190,7 @@ chat:
 #   | * Accepts usernames, texture URLs, and base64 encoded texture URLs
 #   textures: "ewogICJ0aW1lc3RhbXAiIDogMTY2NjY1ODAwNzgxMiwKICAicHJvZmlsZUlkIiA6ICIwNjlhNzlmNDQ0ZTk0NzI2YTViZWZjYTkwZTM4YWFmNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJOb3RjaCIsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8yOTIwMDlhNDkyNWI1OGYwMmM3N2RhZGMzZWNlZjA3ZWE0Yzc0NzJmNjRlMGZkYzMyY2U1NTIyNDg5MzYyNjgwIgogICAgfQogIH0KfQ=="
 #
-#   | The amount of the item to show in the stack
+#   | The number of items to show in the stack
 #   amount: 1
 #
 #   | A list of text that will be set as the lore of the item
@@ -220,7 +226,7 @@ chat:
 #     - ''
 #     - '&f&lClick &7to toggle'
 
-# This section defines the display properties of the toggle on item
+# This section defines the display properties of the toggle-on item
 enabled:
     name: "&aOn"
     material: "INK_SACK:10"
@@ -229,7 +235,7 @@ enabled:
       - ""
       - "&f&lClick &7to &cdisable"
 
-# This section defines the display properties of the toggle off item
+# This section defines the display properties of the toggle-off item
 disabled:
     name: "&cOff"
     material: "INK_SACK:8"
@@ -281,7 +287,7 @@ previous-page:
 #   executeOnJoin: false
 #
 #   | Toggleable settings:
-#   | A list of commands that will be executed when the setting is enabled and disabled
+#   | A list of commands that will be executed when the setting is toggled
 #   |
 #   | * If the 'values' property is defined these callbacks will be ignored
 #   onEnable:
@@ -289,8 +295,8 @@ previous-page:
 #   onDisable:
 #     - "me %player% %value%"
 #
-#   | Multi level settings:
-#   | A map of values that each hold a list of commands that will be executed respective to the
+#   | Multi-level settings:
+#   | A map of values that each hold a list of commands that will be executed respectively to the
 #   | value of the setting
 #   |
 #   | * You can run a command in the console by appending 'SUDO ' to the command
