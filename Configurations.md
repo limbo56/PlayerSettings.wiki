@@ -167,6 +167,9 @@ chat:
 #
 # | A unique name to identify this item or the name of the setting that it's displaying
 # example-setting:
+#   * You can find all of the available properties for this section
+#   * here: https://github.com/CryptoMorin/XSeries/wiki/XItemStack
+#
 #   | The slot of the menu in which the item will be placed
 #   slot: 4
 #
@@ -176,23 +179,6 @@ chat:
 #   | The display name of the item
 #   name: "&aExample"
 #
-#   | The material of the item (https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html)
-#   | Format: [Material](:[Data])
-#   | Examples:
-#     - DIAMOND_SWORD
-#     - INK_SACK:10
-#   material: "LIME_WOOL"
-#   | The id of the custom item model to use for this item
-#   | * Only works on versions 1.17+
-#   model-data: 1
-#
-#   | The texture URL to assign to the material if it's a player skull
-#   | * Accepts usernames, texture URLs, and base64 encoded texture URLs
-#   textures: "ewogICJ0aW1lc3RhbXAiIDogMTY2NjY1ODAwNzgxMiwKICAicHJvZmlsZUlkIiA6ICIwNjlhNzlmNDQ0ZTk0NzI2YTViZWZjYTkwZTM4YWFmNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJOb3RjaCIsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8yOTIwMDlhNDkyNWI1OGYwMmM3N2RhZGMzZWNlZjA3ZWE0Yzc0NzJmNjRlMGZkYzMyY2U1NTIyNDg5MzYyNjgwIgogICAgfQogIH0KfQ=="
-#
-#   | The number of items to show in the stack
-#   amount: 1
-#
 #   | A list of text that will be set as the lore of the item
 #   | Placeholders:
 #     - %current%  : Current value of the setting
@@ -201,6 +187,24 @@ chat:
 #     - %previous% : Previous value of the setting
 #   lore:
 #     - "&aExample lore"
+#
+#   | The material of the item (https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html)
+#   | Format: [Material](:[Data])
+#   | Examples:
+#     - DIAMOND_SWORD
+#     - INK_SACK:10
+#   material: "LIME_WOOL"
+#
+#   | The number of items to show in the stack
+#   amount: 1
+#
+#   | The id of the custom item model to use for this item
+#   | * Only works on versions 1.14+
+#   custom-model-data: 1
+#
+#   | The texture URL to assign to the material if it's a player skull
+#   | * Accepts usernames, texture URLs, and base64 encoded texture URLs
+#   skull: "ewogICJ0aW1lc3RhbXAiIDogMTY2NjY1ODAwNzgxMiwKICAicHJvZmlsZUlkIiA6ICIwNjlhNzlmNDQ0ZTk0NzI2YTViZWZjYTkwZTM4YWFmNSIsCiAgInByb2ZpbGVOYW1lIiA6ICJOb3RjaCIsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS8yOTIwMDlhNDkyNWI1OGYwMmM3N2RhZGMzZWNlZjA3ZWE0Yzc0NzJmNjRlMGZkYzMyY2U1NTIyNDg5MzYyNjgwIgogICAgfQogIH0KfQ=="
 #
 # Examples:
 #
@@ -244,6 +248,22 @@ disabled:
       - ""
       - "&f&lClick &7to &aenable"
 
+# This section defines the display properties of the dismiss item
+dismiss:
+    slot: 49
+    name: "&cClose"
+    material: "BARRIER"
+    amount: 1
+    lore:
+      - ""
+      - "&f&lClick &7to go to the previous page"
+    # A list of commands that will be executed when this item is pressed
+    #
+    # Custom commands:
+    # - "playersettings close" : Closes the settings inventory
+    onPress:
+      - "playersettings close"
+
 next-page:
     slot: 53
     name: "&aNext page &7(%current%/%max%)"
@@ -283,8 +303,14 @@ previous-page:
 #   | * This property is optional, by default all settings will have a max value of 1
 #   max: 1
 #
-#   | Toggle of whether the setting effects/commands should be executed when the player joins
-#   executeOnJoin: false
+#   | List of events/actions that should trigger the side effects for the current value of the setting
+#   |
+#   | Available triggers:
+#   | - join: Trigger when the player joins
+#   | - respawn: Triggers when a player respawns
+#   triggers:
+#   - join
+#   - respawn
 #
 #   | Toggleable settings:
 #   | A list of commands that will be executed when the setting is toggled
@@ -310,13 +336,33 @@ previous-page:
 #     default:
 #       - "me %player% %value%"
 #
+#   | Section to define overrides for this specific setting
+#   overrides:
+#     | Override properties of the enabled/disabled items
+#     |
+#     | * Use the same properties that you pass when configuring an item in the 'items.yml' file
+#     | * No need to re-define every property for the item, just the ones you want to override
+#     enabled-item: Item
+#       name: "&aEnabled"
+#       material: LIME_STAINED_GLASS
+#     disabled-item:
+#       name: "&cDisabled"
+#       material: RED_STAINED_GLASS
+#
+#     | Override the sounds played when a player interacts with a setting
+#     |
+#     | * Format: [Sound], [Volume], [Pitch]
+#     sounds:
+#       setting-toggle-on: "BLOCK_NOTE_BLOCK_HARP, 1, 1"
+#       setting-toggle-off: "BLOCK_NOTE_BLOCK_HARP, 1, -99"
+#
 # Examples:
 #
 # | AuthMeReloaded https://www.spigotmc.org/resources/authmereloaded.6269/
 # premium-setting:
 #   enabled: true
 #   default: 0
-#   executeOnJoin: false
+#   triggers: []
 #   onEnable:
 #     - "SUDO premium %player%"
 #   onDisable:
@@ -326,7 +372,7 @@ previous-page:
 # radio-setting:
 #   enabled: true
 #   default: 0
-#   executeOnJoin: false
+#   triggers: []
 #   onEnable:
 #     - "music resume"
 #   onDisable:
