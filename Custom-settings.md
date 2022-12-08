@@ -1,25 +1,28 @@
-## Overview
-* All settings are kept track of using a registry named _SettingWatchlist_
-* Settings in the registry are copied and assigned a value for each player when they join
-* Settings are only saved to the database when a player leaves the server
+## Quick Overview
+* All setting values are tracked through a registry named _SettingWatchlist_
+* Settings are only saved to the database when a player leaves the server or changes to a world where the plugin is disabled
 
 ## Configuration
-To create a custom setting using the configuration, you will need to define two sections in two separate files. Both sections should be named after a unique name that identifies your custom setting. You can learn more about the format and options available for these sections [here](https://github.com/limbo56/PlayerSettings/wiki/Configurations).
+To create a custom setting using the configuration, you will need to define two sections named after your custom setting
 
-In the first section, we will define the setting and place it in the `settings.yml` configuration file:
+> settings.yml
+
+In the first section, we will define the properties of the setting we want to create
 ```yml
 # AuthMeReloaded https://www.spigotmc.org/resources/authmereloaded.6269/
 premium-setting:
   enabled: true
   default: 0
-  executeOnJoin: false
+  triggers: []
   onEnable:
     - "SUDO premium %player%"
   onDisable:
     - "SUDO cracked %player%"
 ```
 
-In the second section, we configure the item that will display the setting on the menu and place it in the `items.yml` configuration file:
+> items.yml
+
+Next, we define the properties of the item that will display the setting on the menu
 ```yml
 premium-setting:
   page: 1
@@ -33,29 +36,35 @@ premium-setting:
     - '&f&lClick &7to toggle'
 ```
 
-After both sections are defined, your custom setting should appear inside the settings menu after reloading the plugin using `/settings reload`
+After both sections are defined, run the `/settings reload` command, and your custom setting should appear inside the settings menu
+
+You can learn more about the format and options available for these configurations [here](https://github.com/limbo56/PlayerSettings/wiki/Configurations)
+
 
 ## API
-Creating a setting using the API is a relatively easy task. The plugin provides a builder class that makes it easy to create custom settings. 
+Creating a setting using the API is a fairly simple task by using the builder class provided by the plugin. 
 
 If you haven't added the PlayerSettings API to your project's dependencies yet, please do so before continuing with the guide. You can find a guide [here](https://github.com/limbo56/PlayerSettings/wiki/Installing) on how to add the API to your dependencies.
 
-The following snippet shows how to define a setting using the builder class provided by the plugin:
+The following steps will show you how to create an example setting and register it using the `SettingsContainer` service
+
+Defining an example setting using the setting builder class provided by the API:
 ```java
 Setting exampleSetting = ImmutableSetting.builder()
     .item(ImmutableMenuItem.of(itemStack, page, slot))
     .name("example-setting")
     .defaultValue(0)
     .maxValue(1)
+    .triggers("join", "death")
     .addCallback(
         (setting, player, value) -> player.sendMessage(setting.getName() + " - " + value))
     .build();
 ```
 
-Now that we have our custom setting defined, all we need to do is register it like so:
+After defining our setting, all we need to do is register it like so:
 ```java
 SettingsContainer container = Bukkit.getServicesManager().load(SettingsContainer.class);
 container.registerSetting(exampleSetting);
 ```
 
-Great! The plugin has registered your custom setting and should now appear inside the settings menu 🎉
+Great! Your custom setting is now registered and should now appear inside the settings menu 🎉
