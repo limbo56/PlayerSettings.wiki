@@ -7,8 +7,6 @@
 * [Plugin permissions](https://github.com/limbo56/PlayerSettings/wiki/Permissions)
 * [Custom settings using the configuration](https://github.com/limbo56/PlayerSettings/wiki/Custom-settings#configuration)
 * [Integrations](https://github.com/limbo56/PlayerSettings/wiki/Integrations)
-  * [PlaceholderAPI - Plugin placeholders](https://github.com/limbo56/PlayerSettings/wiki/Integrations#PlaceholderAPI)
-  * [ItemJoin - Creating an item to change a setting](https://github.com/limbo56/PlayerSettings/wiki/Integrations#ItemJoin)
 
 **Developers**
 * [Installing](https://github.com/limbo56/PlayerSettings/wiki/Installing)
