@@ -1,16 +1,28 @@
 # PlaceholderAPI
 
-`playersettings_<setting>_name`: Gets the display name of a setting
+>`playersettings_<setting>_name` 
+>
+>Gets the display name of a setting
 
-`playersettings_<setting>_name_plain`: Gets the plain name of a setting
+>`playersettings_<setting>_name_plain` 
+>
+>Gets the plain name of a setting
 
-`playersettings_in_allowed_world`: Gets whether the player that requested the placeholder is in a world where the plugin is enabled
+>`playersettings_in_allowed_world`
+>
+>Gets whether the player that requested the placeholder is in a world where the plugin is enabled
 
-`playersettings_<setting>_toggle`: Gets whether a setting is enabled for the player that requested the placeholder
+>`playersettings_<setting>_toggle`
+>
+>Gets whether a setting is enabled for the player that requested the placeholder
 
-`playersettings_<setting>_value`: Gets the value of a setting for the player that requested the placeholder
+>`playersettings_<setting>_value`
+>
+>Gets the value of a setting for the player that requested the placeholder
 
-`playersettings_<setting>_value_formatted`: Gets the formatted value of a setting for the player that requested the placeholder
+>`playersettings_<setting>_value_formatted`
+>
+>Gets the formatted value of a setting for the player that requested the placeholder
 
 # ItemJoin
 
