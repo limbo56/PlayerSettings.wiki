@@ -57,7 +57,7 @@ Setting exampleSetting = ImmutableSetting.builder()
     .displayName("&6Example")
     .defaultValue(0)
     .maxValue(1)
-    .triggers("join", "death")
+    .triggers("join", "respawn")
     .addCallback(
         (setting, player, value) -> player.sendMessage(setting.getName() + " - " + value))
     .build();
