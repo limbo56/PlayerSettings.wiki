@@ -12,6 +12,7 @@ In the first section, we will define the properties of the setting we want to cr
 # AuthMeReloaded https://www.spigotmc.org/resources/authmereloaded.6269/
 premium-setting:
   enabled: true
+  name: "&dPremium"
   default: 0
   triggers: []
   onEnable:
@@ -53,6 +54,7 @@ Defining an example setting using the setting builder class provided by the API:
 Setting exampleSetting = ImmutableSetting.builder()
     .item(ImmutableMenuItem.of(itemStack, page, slot))
     .name("example-setting")
+    .displayName("&6Example")
     .defaultValue(0)
     .maxValue(1)
     .triggers("join", "death")
