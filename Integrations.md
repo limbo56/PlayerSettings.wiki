@@ -14,15 +14,19 @@
 
 >`playersettings_<setting>_toggle`
 >
->Gets whether a setting is enabled for the player that requested the placeholder
+>Retrieves the toggle/opposite value of a setting requested by the player
+
+>`playersettings_<setting>_toggle_formatted`
+>
+>Retrieves the alias for the toggle/opposite value of a setting requested by the player
 
 >`playersettings_<setting>_value`
 >
->Gets the value of a setting for the player that requested the placeholder
+>Retrieves the value of a setting requested by the player
 
 >`playersettings_<setting>_value_formatted`
 >
->Gets the formatted value of a setting for the player that requested the placeholder
+>Retrieves the alias for the value of a setting requested by the player
 
 # ItemJoin
 
@@ -34,37 +38,19 @@ Here's a simple configuration of how to create an interactive item for the visib
 
 ```yaml
 items:
-  visibility-on:
+  visibility:
     id: "ENDER_EYE"
     slot: 8
-    name: '&7Visibility &f- &a&lON'
+    name: '<delay:2>&6&lVisibility &7- &f%playersettings_visibility-setting_value_formatted%'
     lore:
-    - ''
-    - '&f&lRIGHT CLICK &7to toggle &c&loff'
+    - '<delay:2>'
+    - '&6Right click &7to toggle &f%playersettings_visibility-setting_toggle_formatted%'
     commands-sequence: SEQUENTIAL
     interact-right:
-    - 'settings set visibility-setting 0' # Disable visibility setting
-    - 'swap-item: visibility-off' # Swap to the off item
-    triggers: join
-    trigger-conditions:
-    - '%playersettings_visibility-setting_value%:over:0' # The item will only be given if the value of the visibility setting is 0
-    itemflags: cancel-events
-
-  visibility-off:
-    id: "ENDER_PEARL"
-    slot: 8
-    name: '&7Visibility &f- &c&lOFF'
-    lore:
-    - ''
-    - '&f&lRIGHT CLICK &7to toggle &a&lon'
-    commands-sequence: SEQUENTIAL
-    interact-right:
-    - 'settings set visibility-setting 1' # Enable visibility setting
-    - 'swap-item: visibility-on' # Swap to the on item
-    triggers: join
-    trigger-conditions:
-    - '%playersettings_visibility-setting_value%:under:1' # The item will only be given if the value of the visibility setting is 0
-    itemflags: cancel-events
+    - 'settings set visibility-setting %playersettings_visibility-setting_toggle%'
+    itemflags: inventory-modify, death-drops, self-drops, animate, cancel-events
+    triggers: dynamic, join, respawn, world-change
+    enabled-worlds: world
 ```
 
 If you need more help configuring your item, please refer to the [ItemJoin wiki](https://github.com/RockinChaos/ItemJoin/wiki/Creating-Items)
