@@ -49,6 +49,23 @@ general:
     # * By default, the "Citizens" plugin adds the "NPC" metadata tag to all of its entities
     npc-metadata:
       - "NPC"
+    # A map of aliases to use when displaying the value of a setting
+    #
+    # * Values can be mapped to an alias or a list of aliases
+    # * The first alias in the list will be used to display the setting value
+    # * The alias for value 0 will be used to display setting values less than 1
+    value-aliases:
+      0: [ "off", "x0" ]
+      1: [ "on", "x1" ]
+      2: "x2"
+      3: "x3"
+      4: "x4"
+      5: "x5"
+      6: "x6"
+      7: "x7"
+      8: "x8"
+      9: "x9"
+      10: "x10"
 
 # This section has the configuration properties for the settings menu
 menu:
@@ -69,19 +86,37 @@ menu:
 
 # This section has the configuration properties of the data storage manager
 storage:
-    enabled: false
-    # The host address and port of the database
+    # The storage type to use when storing player settings
     #
-    # Format: [Host]:[Port]
+    # Available options:
+    # - sqlite (default)
+    # - SQL
+    # - MongoDB
+    type: "sqlite"
+    # The host address of the settings storage database
+    #
+    # Formats:
+    # * (sqlite, SQL)
+    #   | [Host]:[Port]
+    # * (MongoDB)
+    #   | mongodb://[User]:[Pass]@[Host]:[Port]/[Options]
+    #   Recommended Options: maxPoolSize=20&w=majority&compressors=snappy
+    #   References:
+    #   - URI: https://www.mongodb.com/docs/drivers/java/sync/current/fundamentals/connection/connect/#connection-uri
+    #   - Options: https://www.mongodb.com/docs/drivers/java/sync/current/fundamentals/connection/connection-options/
     host: "localhost:3306"
-    # The name of the database to store PlayerSettings data in
+    # The name of the database/collection to store settings data in
     #
-    # * The database must already exist before running the plugin!
-    database: "player_settings"
+    # * The database/collection must already exist before running the plugin!
+    database: "playersettings"
     # The credentials used to authenticate with the database and establish connections
+    #
+    # * IGNORED BY STORAGE TYPE "mongodb". Instead, specify your database credentials inside the "host" connection uri.
     username: "root"
     password: "root"
-    # This section defines properties that control how the plugin manages connections
+    # This section defines properties that control how connections are managed by the plugin
+    #
+    # * IGNORED BY STORAGE TYPE "mongodb". Instead, specify your pool properties inside the "host" connection uri.
     pool:
       # This value controls the maximum number of connections to the database
       # https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing
@@ -89,7 +124,7 @@ storage:
       # This property controls the minimum number of idle connections to maintain in the pool
       #
       # * For maximum performance and responsiveness to spike demands, we recommend not setting this
-      #   value and instead allow the pool to act as a fixed-size connection pool
+      #   value and instead allowing the pool to act as a fixed size connection pool
       #   (set this value to the same as 'maximum-pool-size')
       minimum-idle: 10
       # This property controls the maximum lifetime in milliseconds of a connection in the pool
@@ -107,6 +142,8 @@ storage:
       # connection from the pool before timing out
       connection-timeout: 5000 # 5 seconds
     # This section contains extra properties for the connection
+    #
+    # * IGNORED BY STORAGE TYPE "mongodb". Instead, specify your database properties inside the "host" connection uri.
     properties:
       use-unicode: true
       character-encoding: utf8
@@ -130,7 +167,7 @@ storage:
 prefix: "&f&l(&6Settings&f&l) &f"
 
 settings:
-    no-access: "&cYou don't have permission to toggle this setting"
+    no-access: "&cYou don't have permissions to toggle this setting"
     # %setting% - The name of the setting the user tried to change
     # %max% - The maximum value this user can change the level of this setting to
     low-access-level: "&cNot enough permissions. You can only set setting &6%setting% &cto &e%max%!"
@@ -138,24 +175,24 @@ settings:
     wait-loading: "&cPlease wait until your settings load before doing any changes"
 
 commands:
-    no-access: "&cYou don't have permission to use this command"
+    no-access: "&cYou don't have permissions to execute this command"
     # %setting% - The name of the setting the user tried to change
-    setting-not-found: "&cThe setting specified wasn't found"
-    # %max% - The maximum value this user can change the level of this setting to
-    setting-invalid-level: "&cIncorrect value! &cThe only accepted values are: &aon&c, &coff&c, &e0-%max%"
+    setting-not-found: "&cUnknown setting '&6%setting%&c'!"
+    # %values% - The list of accepted values for the setting that the player has permissions for
+    setting-invalid-level: "&cInvalid setting level! &cThe accepted levels are: &a%values%"
     # %setting% - The name of the setting that was changed
     # %value% - The value the setting was changed to
-    setting-changed: "Setting &6%setting% &fhas been set to &e%value%"
+    setting-changed: "Setting '&6%setting%&f' has been set to &e%value%"
     setting-show: "&6%setting% &f- &e%value%"
-    setting-unchanged: "&cThe setting &6%setting% &cis already set to &e%value%"
+    setting-unchanged: "&cSetting '&6%setting%&c' is already set to &e%value%"
 
 stacker:
-    self-disabled: "&cYou have the &6stacker &csetting disabled!"
-    target-disabled: "&cThat player has the &6stacker &csetting disabled!"
+    self-disabled: "&cYou have the '&6Stacker&c' setting disabled!"
+    target-disabled: "&cThat player has the '&6Stacker&c' setting disabled!"
     target-invalid-entity: "&cYou can't stack that entity!"
 
 chat:
-    self-disabled: "&cYou have the &6chat &csetting disabled!"
+    self-disabled: "&cYou have the '&6Chat&c' setting disabled!"
   ```
 </details>
 
@@ -177,6 +214,11 @@ chat:
 #   page: 1
 #
 #   | The display name of the item
+#   | Placeholders:
+#     - %current%  : Current value of the setting
+#     - %max%      : Maximum value allowed for the setting
+#     - %next%     : Next value of the setting
+#     - %previous% : Previous value of the setting
 #   name: "&aExample"
 #
 #   | A list of text that will be set as the lore of the item
@@ -189,17 +231,27 @@ chat:
 #     - "&aExample lore"
 #
 #   | The material of the item (https://hub.spigotmc.org/javadocs/spigot/org/bukkit/Material.html)
-#   | Format: [Material](:[Data])
-#   | Examples:
-#     - DIAMOND_SWORD
-#     - INK_SACK:10
+#   |
+#   | Static format example:
+#   |   material: "DIAMOND_SWORD"
+#   |   material: "INK_SACK:10"
+#   |
+#   | Dynamic format example:
+#   |   material:
+#   |     0: "WOODEN_SWORD"
+#   |     1: "DIAMOND_SWORD"
 #   material: "LIME_WOOL"
 #
-#   | The number of items to show in the stack
+#   | The amount of the item to show in the stack
 #   amount: 1
 #
 #   | The id of the custom item model to use for this item
 #   | * Only works on versions 1.14+
+#   |
+#   | Dynamic format example:
+#   |   custom-model-data:
+#   |     0: 8
+#   |     1: 9
 #   custom-model-data: 1
 #
 #   | The texture URL to assign to the material if it's a player skull
@@ -211,42 +263,42 @@ chat:
 # premium-setting:
 #   page: 1
 #   slot: 34
-#   name: '&dPremium'
+#   name: '&dPremium &f%current%'
 #   material: JUKEBOX
 #   amount: 1
 #   lore:
 #     - '&7Toggle your account as authenticated and skip the login step!'
 #     - ''
-#     - '&f&lClick &7to toggle'
+#     - '&6Click &7to toggle'
 #
 # radio-setting:
 #   page: 1
 #   slot: 34
-#   name: '&dRadio'
+#   name: '&dRadio &f%current%'
 #   material: JUKEBOX
 #   amount: 1
 #   lore:
 #     - '&7Resume and pause the active radio song!'
 #     - ''
-#     - '&f&lClick &7to toggle'
+#     - '&6Click &7to toggle'
 
-# This section defines the display properties of the toggle-on item
+# This section defines the display properties of the toggle on item
 enabled:
     name: "&aOn"
     material: "INK_SACK:10"
     amount: 1
     lore:
       - ""
-      - "&f&lClick &7to &cdisable"
+      - "&6Click &7to &cdisable"
 
-# This section defines the display properties of the toggle-off item
+# This section defines the display properties of the toggle off item
 disabled:
     name: "&cOff"
     material: "INK_SACK:8"
     amount: 1
     lore:
       - ""
-      - "&f&lClick &7to &aenable"
+      - "&6Click &7to &aenable"
 
 # This section defines the display properties of the dismiss item
 dismiss:
@@ -256,7 +308,7 @@ dismiss:
     amount: 1
     lore:
       - ""
-      - "&f&lClick &7to go to the previous page"
+      - "&6Click &7to close the menu"
     # A list of commands that will be executed when this item is pressed
     #
     # Custom commands:
@@ -271,7 +323,7 @@ next-page:
     amount: 1
     lore:
       - ""
-      - "&f&lClick &7to go to the next page"
+      - "&6Click &7to go to the next page"
 
 previous-page:
     slot: 45
@@ -280,7 +332,33 @@ previous-page:
     amount: 1
     lore:
       - ""
-      - "&f&lClick &7to go to the previous page"
+      - "&6Click &7to go to the previous page"
+
+vanish-setting:
+    page: 1
+    slot: 29
+    name: '&6&lVanish &f%current%'
+    material:
+      0: GLASS_BOTTLE
+      1: POTION
+    lore:
+      - '&7Make yourself invisible to other players!'
+      - ''
+      - '&6Click &7to toggle'
+    base-effect: 'INVISIBILITY, false, false'
+    flags: [ 'HIDE_ATTRIBUTES', 'HIDE_POTION_EFFECTS' ]
+
+visibility-setting:
+    page: 1
+    slot: 33
+    name: '&6&lVisibility &f%current%'
+    material:
+      0: ENDER_PEARL
+      1: ENDER_EYE
+    lore:
+      - '&7Shows and hides other players from your sight!'
+      - ''
+      - '&6Click &7to toggle'
   ```
 
 </details>
@@ -296,6 +374,9 @@ previous-page:
 #   | Property to toggle the setting
 #   enabled: true
 #
+#   | The display name of the setting
+#   name: "&aExample"
+#
 #   | The default value that players will have for this setting
 #   default: 0
 #
@@ -308,12 +389,10 @@ previous-page:
 #   | Available triggers:
 #   | - join: Trigger when the player joins
 #   | - respawn: Triggers when a player respawns
-#   triggers:
-#   - join
-#   - respawn
+#   triggers: ["join", "respawn"]
 #
 #   | Toggleable settings:
-#   | A list of commands that will be executed when the setting is toggled
+#   | A list of commands that will be executed when the setting is enabled and disabled
 #   |
 #   | * If the 'values' property is defined these callbacks will be ignored
 #   onEnable:
@@ -321,8 +400,8 @@ previous-page:
 #   onDisable:
 #     - "me %player% %value%"
 #
-#   | Multi-level settings:
-#   | A map of values that each hold a list of commands that will be executed respectively to the
+#   | Multi level settings:
+#   | A map of values that each hold a list of commands that will be executed respective to the
 #   | value of the setting
 #   |
 #   | * You can run a command in the console by appending 'SUDO ' to the command
@@ -356,11 +435,30 @@ previous-page:
 #       setting-toggle-on: "BLOCK_NOTE_BLOCK_HARP, 1, 1"
 #       setting-toggle-off: "BLOCK_NOTE_BLOCK_HARP, 1, -99"
 #
+#     | A map of aliases to use when displaying the value of a setting
+#     |
+#     | * Values can be mapped to an alias or a list of aliases
+#     | * The first alias in the list will be used to display the setting value
+#     | * The alias for value 0 will be used to display all setting values less than 1
+#     value-aliases:
+#       0: ["off", "x0"]
+#       1: ["on", "x1"]
+#       2: "x2"
+#       3: "x3"
+#       4: "x4"
+#       5: "x5"
+#       6: "x6"
+#       7: "x7"
+#       8: "x8"
+#       9: "x9"
+#       10: "x10"
+#
 # Examples:
 #
 # | AuthMeReloaded https://www.spigotmc.org/resources/authmereloaded.6269/
 # premium-setting:
 #   enabled: true
+#   name: "&dPremium"
 #   default: 0
 #   triggers: []
 #   onEnable:
@@ -371,11 +469,25 @@ previous-page:
 # | GMusic https://www.spigotmc.org/resources/gmusic-%E2%9C%A8-modern-jukebox-music-note-block-plugin-1-13-x-1-19-x.84004/
 # radio-setting:
 #   enabled: true
+#   name: "&dRadio"
 #   default: 0
 #   triggers: []
 #   onEnable:
 #     - "music resume"
 #   onDisable:
 #     - "music pause"
+
+fly-setting:
+    enabled: true
+    name: "&6Fly"
+    default: 0
+    max: 10
+    # Saves the flight state when a player leaves the game server
+    save-state: true
+    # Forces the player into flight mode when they join the game server
+    #
+    # * This property will respect if save-state is enabled, i.e., don't force flight mode if the player had flight disabled
+    force-on-join: false
+    triggers: [ "join", "respawn" ]
   ```
 </details>
