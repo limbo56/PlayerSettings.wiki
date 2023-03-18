@@ -204,8 +204,8 @@ chat:
 #
 # | A unique name to identify this item or the name of the setting that it's displaying
 # example-setting:
-#   * You can find all of the available properties for this section
-#   * here: https://github.com/CryptoMorin/XSeries/wiki/XItemStack
+#   * You can find all of the available properties for this section here:
+#   * https://github.com/CryptoMorin/XSeries/wiki/XItemStack
 #
 #   | The slot of the menu in which the item will be placed
 #   slot: 4
@@ -424,7 +424,7 @@ visibility-setting:
 #     |
 #     | * Use the same properties that you pass when configuring an item in the 'items.yml' file
 #     | * No need to re-define every property for the item, just the ones you want to override
-#     enabled-item: Item
+#     enabled-item:
 #       name: "&aEnabled"
 #       material: LIME_STAINED_GLASS
 #     disabled-item:
