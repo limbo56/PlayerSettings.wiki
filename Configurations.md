@@ -21,30 +21,28 @@
 #======================================================================#
 #
 # WARNING:
-# The configuration files may change with new versions of the plugin. You need to copy the
-# changes to your local files or generate new configuration files.
+# The configuration files may change with new versions of the plugin. You will need to copy the
+# changes over to your local files, or generate new configuration files.
 #
 # You can find the latest version of all the configuration files here:
 # https://github.com/limbo56/PlayerSettings/wiki/Configurations
 #
 
-# This section has the general configuration properties for the plugin
+# General Configuration Section
 general:
     debug: false
     # This property toggles the plugin usage metrics
-    # * This can be safely disabled without affecting plugin functionality
-    # * Most of the collected data is information about the plugin's server like player count, online
-    #   mode, Minecraft version, Java version, and more. All data gets sent and stored completely
-    #   anonymously.
+    # * Disabling this option does not affect plugin functionality
+    # * Collected data is anonymous, providing server-related information.
     metrics: true
-    # This property toggles the update message that is sent to server operators when they join
+    # This property controls the update message sent to server operators upon joining
     update-alert: true
     # Controls whether a warning message is displayed when a security/authentication plugin is causing issues
     # * Setting this to false will disable the warning message
     offline-warning: true
     # List of worlds where the plugin will be enabled
     #
-    # * You can place the '*' symbol in the list to enable the plugin in all the worlds
+    # * Use '*' to enable the plugin in all worlds
     worlds:
       - "world"
     # List of metadata tags to treat as NPCs. This is used to ignore targets of the stacker setting
@@ -70,13 +68,13 @@ general:
       9: "x9"
       10: "x10"
 
-# This section has the configuration properties for the settings menu
+# Menu Configuration Section
 menu:
     name: "&6&lSettings"
     size: 54
-    # This property toggles the toggle button displayed below all settings
+    # Enable or disable the toggle button below settings
     toggle-button: true
-    # This section defines sounds that are played when a player interacts with a setting
+    # This section defines sounds played when a player interacts with a setting
     #
     # Format: [Sound], [Volume], [Pitch]
     # Examples:
@@ -87,21 +85,21 @@ menu:
       setting-toggle-on: "BLOCK_NOTE_BLOCK_HARP, 1, 1"
       setting-toggle-off: "BLOCK_NOTE_BLOCK_HARP, 1, -99"
 
-# This section has the configuration properties of the data storage manager
+# Data Storage Configuration Section
 storage:
     # The storage type to use when storing player settings
     #
     # Available options:
     # - sqlite (default)
-    # - SQL
-    # - MongoDB
+    # - sql
+    # - mongodb
     type: "sqlite"
     # The host address of the settings storage database
     #
     # Formats:
-    # * (sqlite, SQL)
+    # * (sqlite, sql)
     #   | [Host]:[Port]
-    # * (MongoDB)
+    # * (mongodb)
     #   | mongodb://[User]:[Pass]@[Host]:[Port]/[Options]
     #   Recommended Options: maxPoolSize=20&w=majority&compressors=snappy
     #   References:
@@ -117,34 +115,32 @@ storage:
     # * IGNORED BY STORAGE TYPE "mongodb". Instead, specify your database credentials inside the "host" connection uri.
     username: "root"
     password: "root"
-    # This section defines properties that control how connections are managed by the plugin
+    # Connection Pool Configuration
     #
     # * IGNORED BY STORAGE TYPE "mongodb". Instead, specify your pool properties inside the "host" connection uri.
     pool:
-      # This value controls the maximum number of connections to the database
+      # Maximum number of connections to the database
       # https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing
       maximum-pool-size: 10
-      # This property controls the minimum number of idle connections to maintain in the pool
+      # Minimum number of idle connections to maintain in the pool
       #
       # * For maximum performance and responsiveness to spike demands, we recommend not setting this
       #   value and instead allowing the pool to act as a fixed size connection pool
       #   (set this value to the same as 'maximum-pool-size')
       minimum-idle: 10
-      # This property controls the maximum lifetime in milliseconds of a connection in the pool
+      # Maximum lifetime in milliseconds of a connection in the pool
       #
       # * We strongly recommend setting this value to at least 30 seconds shorter than any database
       #   or infrastructure imposed connection time limit
       max-lifetime: 1800000 # 30 minutes
-      # This property controls how frequently the pool will attempt to keep a connection alive, in
-      # order to prevent it from being timed out by the database or network infrastructure
+      # Frequency of keepalive attempts to prevent connection timeouts
       #
       # * This value must be less than the 'max-lifetime' value
       # * Setting the value to zero will disable the keepalive functionality
       keepalive-time: 0
-      # This property controls the maximum number of milliseconds that the plugin will wait for a
-      # connection from the pool before timing out
+      # Maximum time to wait for a connection from the pool before timing out
       connection-timeout: 5000 # 5 seconds
-    # This section contains extra properties for the connection
+    # Connection Properties
     #
     # * IGNORED BY STORAGE TYPE "mongodb". Instead, specify your database properties inside the "host" connection uri.
     properties:
@@ -160,13 +156,12 @@ storage:
   <summary>messages.yml</summary>
 
   ```yml
-# If you want to disable a message, you can leave empty quotes as the message
-#
-# Examples:
+# Empty quotes disable the message.
+# Example:
 # - prefix: ""
 # - setting-changed: ""
 
-# This property is the prefix that will be appended to every message sent by the plugin
+# Prefix appended to every plugin message.
 prefix: "&f&l(&6Settings&f&l) &f"
 
 settings:
@@ -176,6 +171,14 @@ settings:
     low-access-level: "&cNot enough permissions. You can only set setting &6%setting% &cto &e%max%!"
     no-settings-data: "&cNo settings data found for your account"
     wait-loading: "&cPlease wait until your settings load before doing any changes"
+    # %setting% - The name of the setting that is disabled
+    # %enableAction% - The clickable text to enable the setting
+    self-disabled: "&cYou have the '&%setting%&c' setting disabled! %enableAction%"
+    enable-action: "&e(Click to enable)"
+    # %setting% - The name of the setting that is disabled
+    enable-action-tooltip:
+      - "&6%setting%"
+      - "&7Click to &aenable"
 
 commands:
     no-access: "&cYou don't have permissions to execute this command"
@@ -190,12 +193,8 @@ commands:
     setting-unchanged: "&cSetting '&6%setting%&c' is already set to &e%value%"
 
 stacker:
-    self-disabled: "&cYou have the '&6Stacker&c' setting disabled!"
     target-disabled: "&cThat player has the '&6Stacker&c' setting disabled!"
     target-invalid-entity: "&cYou can't stack that entity!"
-
-chat:
-    self-disabled: "&cYou have the '&6Chat&c' setting disabled!"
   ```
 </details>
 
@@ -203,9 +202,15 @@ chat:
   <summary>items.yml</summary>
 
   ```yml
-# Format:
+# Display properties for items in the settings menu
 #
-# | A unique name to identify this item or the name of the setting that it's displaying
+# Each item in the menu is defined by a unique name or the name of the setting it represents.
+# Below, you'll find the properties that describe how the item is displayed in the menu.
+# You can also specify non-setting-related items using a similar pattern.
+#
+# Item configuration format:
+#
+# | A unique name to identify the setting that it's displaying
 # example-setting:
 #   * You can find all of the available properties for this section here:
 #   * https://github.com/CryptoMorin/XSeries/wiki/XItemStack
@@ -239,7 +244,7 @@ chat:
 #   |   material: "DIAMOND_SWORD"
 #   |   material: "INK_SACK:10"
 #   |
-#   | Dynamic format example:
+#   | Dynamic format example (not applicable for non-setting items):
 #   |   material:
 #   |     0: "WOODEN_SWORD"
 #   |     1: "DIAMOND_SWORD"
@@ -254,7 +259,7 @@ chat:
 #   | The id of the custom item model to use for this item
 #   | * Only works on versions 1.14+
 #   |
-#   | Dynamic format example:
+#   | Dynamic format example (not applicable for non-setting items):
 #   |   custom-model-data:
 #   |     0: 8
 #   |     1: 9
@@ -287,6 +292,16 @@ chat:
 #     - '&7Resume and pause the active radio song!'
 #     - ''
 #     - '&6Click &7to toggle'
+#
+# custom-item-example:
+#   slot: 45
+#   name: '&eCustom Item'
+#   material: DIAMOND
+#   amount: 1
+#   lore:
+#     - '&7An example of a non-setting item'
+#     - ''
+#     - '&6Click &7to interact'
 
 # This section defines the display properties of the toggle on item
 enabled:
@@ -373,7 +388,7 @@ visibility-setting:
   <summary>settings.yml</summary>
 
   ```yml
-# Format:
+# Settings Configuration Format:
 #
 # | A unique name to identify this setting
 # example-setting:
@@ -383,11 +398,10 @@ visibility-setting:
 #   | The display name of the setting
 #   name: "&aExample"
 #
-#   | The default value that players will have for this setting
+#   | The default value players have for this setting
 #   default: 0
 #
-#   | The max value that this setting can be set to
-#   | * This property is optional, by default all settings will have a max value of 1
+#   | Maximum value allowed (optional, default is 1)
 #   max: 1
 #
 #   | List of events/actions that should trigger the side effects for the current value of the setting
@@ -492,7 +506,7 @@ fly-setting:
     save-state: true
     # Forces the player into flight mode when they join the game server
     #
-    # * This property will respect if save-state is enabled, i.e., don't force flight mode if the player had flight disabled
+    # * This property will respect if save-state is enabled i.e. it won't force flight mode if the player had flight disabled
     force-on-join: false
     triggers: [ "join", "respawn" ]
   ```
