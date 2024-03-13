@@ -7,8 +7,9 @@ The following is an example of how to use the custom event to send players a mes
 @EventHandler
 public void onSettingUpdate(SettingUpdateEvent event) {
   Player player = event.getPlayer();
-  String settingName = event.getSetting().getName();
-  boolean value = event.getValue();
-  player.sendMessage(settingName + " - " + value);
+  Setting setting = event.getSetting();
+  int newValue = event.getNewValue();
+  int previousValue = event.getPreviousValue();
+  player.sendMessage("Setting " + setting.getName() + " changed from " + previousValue + " to " + newValue);
 }
 ```
