@@ -50,29 +50,29 @@ general:
 	#
 	# * Use '*' to enable the plugin in all worlds
 	worlds:
-	- "world"
+	  - "world"
 	# List of metadata tags to treat as NPCs. This is used to ignore targets of the stacker setting
 	#
 	# * By default, the "Citizens" plugin adds the "NPC" metadata tag to all of its entities
 	npc-metadata:
-	- "NPC"
+	  - "NPC"
 	# Map of aliases to use when displaying the value of a setting
 	#
 	# * Values can be mapped to an alias or a list of aliases
 	# * The first alias in the list will be used to display the setting value
 	# * The alias for value 0 will be used to display setting values less than 1
 	value-aliases:
-	0: [ "off", "x0" ]
-	1: [ "on", "x1" ]
-	2: "x2"
-	3: "x3"
-	4: "x4"
-	5: "x5"
-	6: "x6"
-	7: "x7"
-	8: "x8"
-	9: "x9"
-	10: "x10"
+	  0: [ "off", "x0" ]
+	  1: [ "on", "x1" ]
+	  2: "x2"
+	  3: "x3"
+	  4: "x4"
+	  5: "x5"
+	  6: "x6"
+	  7: "x7"
+	  8: "x8"
+	  9: "x9"
+	  10: "x10"
 
 # Menu Configuration Section
 menu:
@@ -89,8 +89,8 @@ menu:
 	# - ENTITY_PLAYER_BURP, 0.5, 1f
 	# - MUSIC_END, 10f
 	sounds:
-	setting-toggle-on: "BLOCK_NOTE_BLOCK_HARP, 1, 1"
-	setting-toggle-off: "BLOCK_NOTE_BLOCK_HARP, 1, -99"
+	  setting-toggle-on: "BLOCK_NOTE_BLOCK_HARP, 1, 1"
+	  setting-toggle-off: "BLOCK_NOTE_BLOCK_HARP, 1, -99"
 
 # Commands configuration section
 commands:
@@ -102,16 +102,18 @@ commands:
 	# - open : Opens the settings menu
 	# - help : Send the settings help message
 	default: "open"
+	# The command executed when enabling a setting through the chat
+	chat-enable: "playersettings:settings"
 	open:
-	enabled: true
+	  enabled: true
 	help:
-	enabled: true
+	  enabled: true
 	reload:
-	enabled: true
+	  enabled: true
 	set:
-	enabled: true
+	  enabled: true
 	get:
-	enabled: true
+	  enabled: true
 
 # Data Storage Configuration Section
 storage:
@@ -147,35 +149,35 @@ storage:
 	#
 	# * IGNORED BY STORAGE TYPE "mongodb". Instead, specify your pool properties inside the "host" connection uri.
 	pool:
-	# Maximum number of connections to the database
-	# https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing
-	maximum-pool-size: 10
-	# Minimum number of idle connections to maintain in the pool
-	#
-	# * For maximum performance and responsiveness to spike demands, we recommend not setting this
-	#   value and instead allowing the pool to act as a fixed size connection pool
-	#   (set this value to the same as 'maximum-pool-size')
-	minimum-idle: 10
-	# Maximum lifetime in milliseconds of a connection in the pool
-	#
-	# * We strongly recommend setting this value to at least 30 seconds shorter than any database
-	#   or infrastructure imposed connection time limit
-	max-lifetime: 1800000 # 30 minutes
-	# Frequency of keep alive attempts to prevent connection timeouts
-	#
-	# * This value must be less than the 'max-lifetime' value
-	# * Setting the value to zero will disable the keep alive functionality
-	keep-alive-time: 0
-	# Maximum time to wait for a connection from the pool before timing out in milliseconds
-	connection-timeout: 5000 # 5 seconds
+	  # Maximum number of connections to the database
+	  # https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing
+	  maximum-pool-size: 10
+	  # Minimum number of idle connections to maintain in the pool
+	  #
+	  # * For maximum performance and responsiveness to spike demands, we recommend not setting this
+	  #   value and instead allowing the pool to act as a fixed size connection pool
+	  #   (set this value to the same as 'maximum-pool-size')
+	  minimum-idle: 10
+	  # Maximum lifetime in milliseconds of a connection in the pool
+	  #
+	  # * We strongly recommend setting this value to at least 30 seconds shorter than any database
+	  #   or infrastructure imposed connection time limit
+	  max-lifetime: 1800000 # 30 minutes
+	  # Frequency of keep alive attempts to prevent connection timeouts
+	  #
+	  # * This value must be less than the 'max-lifetime' value
+	  # * Setting the value to zero will disable the keep alive functionality
+	  keep-alive-time: 0
+	  # Maximum time to wait for a connection from the pool before timing out in milliseconds
+	  connection-timeout: 5000 # 5 seconds
 	# Connection Properties
 	#
 	# * IGNORED BY STORAGE TYPE "mongodb". Instead, specify your database properties inside the "host" connection uri.
 	properties:
-	use-unicode: true
-	character-encoding: utf8
-	use-ssl: false
-	verify-server-certificate: false
+	  use-unicode: true
+	  character-encoding: utf8
+	  use-ssl: false
+	  verify-server-certificate: false
   ```
 </details>
 
@@ -341,8 +343,8 @@ enabled:
 	material: "INK_SACK:10"
 	amount: 1
 	lore:
-	- ""
-	- "&7Click to &cdisable"
+	  - ""
+	  - "&7Click to &cdisable"
 
 # This section defines the display properties of the toggle off item
 disabled:
@@ -350,8 +352,8 @@ disabled:
 	material: "INK_SACK:8"
 	amount: 1
 	lore:
-	- ""
-	- "&7Click to &aenable"
+	  - ""
+	  - "&7Click to &aenable"
 
 # This section defines the display properties of the dismiss item
 dismiss:
@@ -360,14 +362,14 @@ dismiss:
 	slot: 49
 	amount: 1
 	lore:
-	- ""
-	- "&6Click &7to close the menu"
+	  - ""
+	  - "&6Click &7to close the menu"
 	# A list of commands that will be executed when this item is pressed
 	#
 	# Custom commands:
 	# - "playersettings close" : Closes the settings inventory
 	onPress:
-	- "playersettings close"
+	  - "playersettings close"
 
 next-page:
 	name: "&aNext page &7(%current%/%max%)"
@@ -375,8 +377,8 @@ next-page:
 	slot: 53
 	amount: 1
 	lore:
-	- ""
-	- "&6Click &7to go to the next page"
+	  - ""
+	  - "&6Click &7to go to the next page"
 
 previous-page:
 	name: "&cPrevious page &7(%current%/%max%)"
@@ -384,8 +386,8 @@ previous-page:
 	slot: 45
 	amount: 1
 	lore:
-	- ""
-	- "&6Click &7to go to the previous page"
+	  - ""
+	  - "&6Click &7to go to the previous page"
 
 vanish-setting:
 	name: '&6&lVanish &f(%current%)'
@@ -395,9 +397,9 @@ vanish-setting:
 	page: 1
 	slot: 29
 	lore:
-	- '&7Make yourself invisible to other players!'
-	- ''
-	- '&6Click &7to toggle'
+	  - '&7Make yourself invisible to other players!'
+	  - ''
+	  - '&6Click &7to toggle'
 	base-effect: 'INVISIBILITY, false, false'
 	flags: [ 'HIDE_ATTRIBUTES', 'HIDE_POTION_EFFECTS' ]
 
@@ -409,9 +411,9 @@ visibility-setting:
 	page: 1
 	slot: 33
 	lore:
-	- '&7Shows and hides other players from your sight!'
-	- ''
-	- '&6Click &7to toggle'
+	  - '&7Shows and hides other players from your sight!'
+	  - ''
+	  - '&6Click &7to toggle'
   ```
 
 </details>
