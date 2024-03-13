@@ -1,7 +1,3 @@
-## Quick Overview
-* All setting values are tracked through a registry named _SettingWatchlist_
-* Settings are only saved to the database when a player leaves the server or changes to a world where the plugin is disabled
-
 ## Configuration
 To create a custom setting using the configuration, you will need to define two sections named after your custom setting
 
@@ -43,9 +39,9 @@ You can learn more about the format and options available for these configuratio
 
 
 ## API
-Creating a setting using the API is a fairly simple task by using the builder class provided by the plugin. 
+Creating a setting using the API is a fairly simple task using the builder class provided by the plugin. 
 
-If you haven't added the PlayerSettings API to your project's dependencies yet, please do so before continuing with the guide. You can find a guide [here](https://github.com/limbo56/PlayerSettings/wiki/Installing) on how to add the API to your dependencies.
+If you haven't added the PlayerSettings API to your project's dependencies, please do so before continuing with the guide. You can find a guide [here](https://github.com/limbo56/PlayerSettings/wiki/Installing) on how to add the API to your dependencies.
 
 The following steps will show you how to create an example setting and register it using the `SettingsContainer` service
 
