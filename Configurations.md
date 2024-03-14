@@ -392,8 +392,8 @@ previous-page:
 vanish-setting:
 	name: '&6&lVanish &f(%current%)'
 	material:
-	0: GLASS_BOTTLE
-	1: POTION
+	  0: GLASS_BOTTLE
+	  1: POTION
 	page: 1
 	slot: 29
 	lore:
@@ -406,8 +406,8 @@ vanish-setting:
 visibility-setting:
 	name: '&6&lVisibility &f(%current%)'
 	material:
-	0: ENDER_PEARL
-	1: ENDER_EYE
+	  0: ENDER_PEARL
+	  1: ENDER_EYE
 	page: 1
 	slot: 33
 	lore:
