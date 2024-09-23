@@ -1,4 +1,4 @@
-[<p align="center"><img src="https://camo.githubusercontent.com/0d26b2de6f4db48cf713fe4b35da49ed2f9273cb876ebe751cd252cb218d5d92/68747470733a2f2f692e696d6775722e636f6d2f556f465a7059732e706e67" width="128" height="128" title="PlayerSettings logo" alt="PlayerSettings logo"></p>](Home)
+[<p align="center"><img src="https://camo.githubusercontent.com/12ed6b31c05f5196780d0c2b669d352b8ac495ec9d612971973528087e29eed5/68747470733a2f2f692e696d6775722e636f6d2f556f465a7059732e706e67" width="128" height="128" title="PlayerSettings logo" alt="PlayerSettings logo"></p>](Home)
 
 # PlayerSettings
 
